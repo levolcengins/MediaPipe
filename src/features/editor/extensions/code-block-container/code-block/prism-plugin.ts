@@ -6,7 +6,7 @@ import Prism from "prismjs";
 
 function parseNodes(
   nodes: Node[],
-  className: string[] = [],
+  className: string[] = []
 ): { text: string; classes: string[] }[] {
   return nodes.flatMap((node) => {
     const classes = [...className];
@@ -53,7 +53,7 @@ function highlightCode(code: string, language: string): string {
     return Prism.highlight(code, Prism.languages[targetLanguage], language);
   } catch (err: any) {
     console.warn(
-      `Language "${language}" not supported, falling back to plaintext`,
+      `Language "${language}" not supported, falling back to plaintext`
     );
     return Prism.highlight(code, Prism.languages.plaintext, "plaintext");
   }
@@ -61,7 +61,7 @@ function highlightCode(code: string, language: string): string {
 
 function createStandardDecorations(
   nodes: ChildNode[],
-  startPos: number,
+  startPos: number
 ): Decoration[] {
   const decorations: Decoration[] = [];
   let from = startPos;
@@ -84,7 +84,7 @@ function createStandardDecorations(
 
 function createDiffDecorations(
   nodes: ChildNode[],
-  startPos: number,
+  startPos: number
 ): Decoration[] {
   const decorations: Decoration[] = [];
 
@@ -120,7 +120,7 @@ function createDiffDecorations(
         decorations.push(
           Decoration.inline(lineStart, to, {
             class: isInserted ? "insertedToken" : "deletedToken",
-          }),
+          })
         );
       }
     }
@@ -180,11 +180,11 @@ export function PrismPlugin({
         const newNodeName = newState.selection.$head.parent.type.name;
         const oldNodes = findChildren(
           oldState.doc,
-          (node) => node.type.name === name,
+          (node) => node.type.name === name
         );
         const newNodes = findChildren(
           newState.doc,
-          (node) => node.type.name === name,
+          (node) => node.type.name === name
         );
 
         if (
